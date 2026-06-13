@@ -5,12 +5,17 @@ Cria todas as tabelas necessárias para o sistema funcionar
 
 import sqlite3
 from datetime import datetime
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.environ.get('DATABASE_PATH', os.path.join(BASE_DIR, 'escola.db'))
 
 def criar_banco_dados():
     """Cria o banco de dados e todas as tabelas"""
     
-    conexao = sqlite3.connect('escola.db')
+    conexao = sqlite3.connect(DB_PATH)
     cursor = conexao.cursor()
+    cursor.execute('PRAGMA foreign_keys = ON')
     
     # ========== TABELA DE SETORES ==========
     cursor.execute('''
@@ -148,7 +153,8 @@ def criar_banco_dados():
         presente INTEGER,
         justificativa TEXT,
         data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (matricula_id) REFERENCES matriculas(id)
+        FOREIGN KEY (matricula_id) REFERENCES matriculas(id),
+        UNIQUE(matricula_id, data_aula)
     )
     ''')
     
@@ -164,7 +170,8 @@ def criar_banco_dados():
         media_final REAL,
         data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (matricula_id) REFERENCES matriculas(id),
-        FOREIGN KEY (modulo_id) REFERENCES modulos(id)
+        FOREIGN KEY (modulo_id) REFERENCES modulos(id),
+        UNIQUE(matricula_id, modulo_id)
     )
     ''')
     
@@ -208,7 +215,8 @@ def criar_banco_dados():
         parcelas INTEGER,
         descricao TEXT,
         data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (matricula_id) REFERENCES matriculas(id)
+        FOREIGN KEY (matricula_id) REFERENCES matriculas(id),
+        UNIQUE(matricula_id)
     )
     ''')
     
@@ -255,6 +263,81 @@ def criar_banco_dados():
         id_referencia INTEGER,
         ativo INTEGER DEFAULT 1,
         data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    ''')
+
+    # ========== TABELA DE STATUS DO ALUNO ==========
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS status_aluno (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        aluno_id INTEGER NOT NULL,
+        status TEXT NOT NULL,
+        motivo TEXT,
+        data_atualizacao DATE,
+        data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (aluno_id) REFERENCES alunos(id)
+    )
+    ''')
+
+    # ========== TABELA DE RELATORIOS DO ALUNO ==========
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS relatorios_aluno (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        aluno_id INTEGER NOT NULL,
+        tipo TEXT,
+        titulo TEXT,
+        conteudo TEXT,
+        criado_por INTEGER,
+        data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (aluno_id) REFERENCES alunos(id)
+    )
+    ''')
+
+    # ========== TABELA DE ANEXOS ==========
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS anexos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        aluno_id INTEGER NOT NULL,
+        tipo TEXT,
+        titulo TEXT,
+        arquivo TEXT,
+        arquivo_nome TEXT,
+        arquivo_tamanho INTEGER,
+        arquivo_tipo TEXT,
+        data_upload TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (aluno_id) REFERENCES alunos(id)
+    )
+    ''')
+
+    # ========== TABELA DE AUDITORIA ==========
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS audit_log (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        usuario_id INTEGER,
+        usuario_tipo TEXT,
+        acao TEXT,
+        tabela_afetada TEXT,
+        id_registro INTEGER,
+        valores_antigos TEXT,
+        valores_novos TEXT,
+        data_acao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    ''')
+
+    # ========== TABELA DE PARCELAS ==========
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS parcelas (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        financeiro_id INTEGER NOT NULL,
+        numero_parcela INTEGER,
+        valor_parcela REAL,
+        data_vencimento DATE,
+        data_pagamento DATE,
+        status TEXT DEFAULT 'pendente',
+        metodo_pagamento TEXT,
+        observacao TEXT,
+        data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (financeiro_id) REFERENCES financeiro(id)
     )
     ''')
     

@@ -1,32 +1,39 @@
 {% extends "base.html" %}
 
-{% block title %}Salas - Pedagógico{% endblock %}
+{% block title %}Salas e Vagas - Pedagogico{% endblock %}
 
 {% block content %}
 <div class="card">
-    <h1>Salas de Aula</h1>
-    
+    <h1>Salas e Vagas</h1>
+    <p style="color: #666; margin-bottom: 20px;">Acompanhe a ocupacao das turmas e a quantidade de vagas livres em cada sala.</p>
+
     {% if salas %}
-        <table style="width: 100%; border-collapse: collapse;">
+        <table>
             <thead>
-                <tr style="background: #f5f5f5;">
-                    <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Código</th>
-                    <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Sala</th>
-                    <th style="padding: 15px; text-align: center; border: 1px solid #ddd;">Capacidade</th>
-                    <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Recursos</th>
+                <tr>
+                    <th>Curso</th>
+                    <th>Turma</th>
+                    <th>Sala</th>
+                    <th>Professor</th>
+                    <th>Capacidade</th>
+                    <th>Ocupadas</th>
+                    <th>Livres</th>
                 </tr>
             </thead>
             <tbody>
                 {% for sala in salas %}
-                    <tr style="border: 1px solid #ddd;">
-                        <td style="padding: 15px;"><strong>{{ sala.codigo }}</strong></td>
-                        <td style="padding: 15px;">{{ sala.nome }}</td>
-                        <td style="padding: 15px; text-align: center;">{{ sala.capacidade }}</td>
-                        <td style="padding: 15px;">
-                            {% if sala.recursos %}
-                                {{ sala.recursos }}
+                    <tr>
+                        <td>{{ sala.curso_nome }}</td>
+                        <td><strong>{{ sala.turma_nome }}</strong></td>
+                        <td>{{ sala.sala_nome }}</td>
+                        <td>{{ sala.professor_nome }}</td>
+                        <td>{{ sala.capacidade }}</td>
+                        <td>{{ sala.ocupadas }}</td>
+                        <td>
+                            {% if sala.vagas_disponiveis > 0 %}
+                                <span class="badge badge-success">{{ sala.vagas_disponiveis }}</span>
                             {% else %}
-                                -
+                                <span class="badge badge-danger">Lotada</span>
                             {% endif %}
                         </td>
                     </tr>
@@ -34,10 +41,7 @@
             </tbody>
         </table>
     {% else %}
-        <p style="color: #999;">Nenhuma sala cadastrada.</p>
-        <p style="background: #f0f0f0; padding: 15px; border-radius: 5px; margin-top: 20px;">
-            Para adicionar salas, acesse o admin > Salas
-        </p>
+        <p>Nenhuma turma ativa encontrada.</p>
     {% endif %}
 </div>
 {% endblock %}

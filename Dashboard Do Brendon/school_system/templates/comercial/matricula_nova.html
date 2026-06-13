@@ -22,7 +22,7 @@
             <select name="turma_id" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
                 <option value="">-- Selecione --</option>
                 {% for turma in turmas %}
-                    <option value="{{ turma.id }}">{{ turma.nome }}</option>
+                    <option value="{{ turma.id }}">{{ turma.nome }} - {{ turma.sala_nome }} ({{ turma.vagas_disponiveis }} vagas)</option>
                 {% endfor %}
             </select>
         </div>

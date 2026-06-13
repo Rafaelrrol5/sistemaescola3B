@@ -9,6 +9,7 @@ import secrets
 import string
 from binascii import hexlify
 from functools import wraps
+from database import DB_PATH
 
 class Autenticacao:
     """Gerencia autenticacao e criptografia de senhas"""
@@ -55,7 +56,7 @@ class Autenticacao:
         Autentica um usuario verificando email e senha
         Retorna dados do usuario se correto, None se incorreto
         """
-        conexao = sqlite3.connect('escola.db')
+        conexao = sqlite3.connect(DB_PATH)
         conexao.row_factory = sqlite3.Row
         cursor = conexao.cursor()
         
@@ -84,7 +85,7 @@ class Autenticacao:
         """
         Registra um novo usuario no banco de dados
         """
-        conexao = sqlite3.connect('escola.db')
+        conexao = sqlite3.connect(DB_PATH)
         cursor = conexao.cursor()
         
         try:
@@ -107,7 +108,7 @@ class Autenticacao:
     @staticmethod
     def obter_dados_usuario(id_usuario, tipo_usuario):
         """Obtem os dados completos do usuario baseado no tipo"""
-        conexao = sqlite3.connect('escola.db')
+        conexao = sqlite3.connect(DB_PATH)
         conexao.row_factory = sqlite3.Row
         cursor = conexao.cursor()
         

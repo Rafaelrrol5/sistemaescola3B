@@ -58,6 +58,7 @@
         <h2>Departamentos</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
             
+            {% if pode_pedagogico %}
             <a href="/pedagogico" style="text-decoration: none;">
                 <div class="menu-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
                     <div style="font-size: 40px; margin-bottom: 10px;">📚</div>
@@ -66,6 +67,9 @@
                 </div>
             </a>
             
+            {% endif %}
+
+            {% if pode_comercial %}
             <a href="/comercial" style="text-decoration: none;">
                 <div class="menu-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
                     <div style="font-size: 40px; margin-bottom: 10px;">💼</div>
@@ -74,6 +78,9 @@
                 </div>
             </a>
             
+            {% endif %}
+
+            {% if pode_admin %}
             <a href="/admin/cursos" style="text-decoration: none;">
                 <div class="menu-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
                     <div style="font-size: 40px; margin-bottom: 10px;">📖</div>
@@ -82,6 +89,9 @@
                 </div>
             </a>
             
+            {% endif %}
+
+            {% if pode_pedagogico %}
             <a href="/turmas" style="text-decoration: none;">
                 <div class="menu-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
                     <div style="font-size: 40px; margin-bottom: 10px;">👥</div>
@@ -90,6 +100,9 @@
                 </div>
             </a>
             
+            {% endif %}
+
+            {% if pode_alunos %}
             <a href="/alunos" style="text-decoration: none;">
                 <div class="menu-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
                     <div style="font-size: 40px; margin-bottom: 10px;">👨‍🎓</div>
@@ -98,6 +111,9 @@
                 </div>
             </a>
             
+            {% endif %}
+
+            {% if pode_relatorios %}
             <a href="/relatorios" style="text-decoration: none;">
                 <div class="menu-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
                     <div style="font-size: 40px; margin-bottom: 10px;">📊</div>
@@ -105,6 +121,7 @@
                     <p style="color: white; opacity: 0.9;">Históricos e análises</p>
                 </div>
             </a>
+            {% endif %}
         </div>
     </div>
 </div>

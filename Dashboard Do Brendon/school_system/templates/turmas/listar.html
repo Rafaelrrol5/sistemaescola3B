@@ -6,7 +6,9 @@
 <div class="card">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
         <h1>Gerenciar Turmas</h1>
-        <a href="/turma/nova" style="text-decoration: none;"><button>+ Nova Turma</button></a>
+        {% if pode_admin %}
+            <a href="/turma/nova" style="text-decoration: none;"><button>+ Nova Turma</button></a>
+        {% endif %}
     </div>
     
     {% if turmas %}
@@ -34,15 +36,15 @@
                         <td>{{ turma.horario }}</td>
                         <td>{{ turma.sala }}</td>
                         <td>
-                            <button class="btn-small">✏️ Editar</button>
-                            <button class="btn-small" onclick="if(confirm('Tem certeza?')) window.location.href='/turma/{{ turma.id }}/deletar'">🗑️ Deletar</button>
+                            <a href="/turma/{{ turma.id }}/frequencia" class="btn-small" style="display: inline-block;">Frequencia</a>
+                            <a href="/turma/{{ turma.id }}/notas" class="btn-small" style="display: inline-block;">Notas</a>
                         </td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
     {% else %}
-        <p>Nenhuma turma cadastrada. <a href="/turma/nova">Criar nova turma</a></p>
+        <p>Nenhuma turma cadastrada.</p>
     {% endif %}
 </div>
 {% endblock %}

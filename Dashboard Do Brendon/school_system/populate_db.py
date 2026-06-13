@@ -6,11 +6,13 @@ Popula o banco com dados de exemplo incluindo todos os usuários
 import sqlite3
 from autenticacao_standalone import Autenticacao
 from datetime import datetime, date, timedelta
+from database import DB_PATH, criar_banco_dados
 
 def popular_banco_dados():
     """Popula o banco com dados de teste"""
     
-    conexao = sqlite3.connect('escola.db')
+    criar_banco_dados()
+    conexao = sqlite3.connect(DB_PATH)
     cursor = conexao.cursor()
     
     print("Populando banco de dados com dados de teste completo...")
@@ -272,21 +274,21 @@ def popular_banco_dados():
     print("CREDENCIAIS DE ACESSO")
     print("=" * 70)
     print("")
-    print("👤 ADMIN:")
+    print("ADMIN:")
     print("   Email: admin@escola.com")
     print("   Senha: Mudar@123")
     print("")
-    print("👔 FUNCIONÁRIOS:")
+    print("FUNCIONARIOS:")
     print("   Comercial: comercial@escola.com / Comercial@123")
     print("   Financeiro: financeiro@escola.com / Financeiro@123")
     print("   Pedagógico: pedagogico@escola.com / Pedagogico@123")
     print("")
-    print("👨‍🏫 PROFESSORES:")
+    print("PROFESSORES:")
     print("   Ana: ana@escola.com / Prof@123")
     print("   Carlos: carlos@escola.com / Prof@123")
     print("   Maria: maria@escola.com / Prof@123")
     print("")
-    print("👨‍🎓 ALUNOS:")
+    print("ALUNOS:")
     print("   João: joao@escola.com / Aluno@123")
     print("   Maria: maria.santos@escola.com / Aluno@123")
     print("   Pedro: pedro@escola.com / Aluno@123")

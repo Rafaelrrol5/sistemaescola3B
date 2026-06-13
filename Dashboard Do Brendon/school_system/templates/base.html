@@ -46,6 +46,7 @@
             display: flex;
             gap: 20px;
             align-items: center;
+            flex-wrap: wrap;
         }
         
         .user-menu a {
@@ -266,8 +267,23 @@
         <div class="container">
             <div class="logo">🎓 Sistema de Gestão Escolar</div>
             <div class="user-menu">
-                <span>{{ session.email }}</span>
+                <span>{{ session.nome_usuario or session.email }}</span>
                 <a href="/dashboard">Dashboard</a>
+                {% if pode_admin %}
+                    <a href="/admin">Admin</a>
+                {% endif %}
+                {% if pode_pedagogico %}
+                    <a href="/pedagogico">Pedagógico</a>
+                {% endif %}
+                {% if pode_comercial %}
+                    <a href="/comercial">Comercial</a>
+                {% endif %}
+                {% if pode_alunos %}
+                    <a href="/alunos">Alunos</a>
+                {% endif %}
+                {% if pode_relatorios %}
+                    <a href="/relatorios">Relatórios</a>
+                {% endif %}
                 <a href="/logout" class="btn-logout">Sair</a>
             </div>
         </div>

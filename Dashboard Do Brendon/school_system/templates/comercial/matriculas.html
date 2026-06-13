@@ -35,7 +35,11 @@
                             {% endif %}
                         </td>
                         <td style="padding: 15px;">
-                            <a href="/comercial/parcelas/{{ matricula.id }}" style="background: #17a2b8; color: white; padding: 5px 10px; border-radius: 3px; text-decoration: none;">Ver Parcelas</a>
+                            {% if matricula.financeiro_id %}
+                                <a href="/comercial/parcelas/{{ matricula.financeiro_id }}" style="background: #17a2b8; color: white; padding: 5px 10px; border-radius: 3px; text-decoration: none;">Ver Parcelas</a>
+                            {% else %}
+                                <span style="color: #999;">Sem financeiro</span>
+                            {% endif %}
                         </td>
                     </tr>
                 {% endfor %}

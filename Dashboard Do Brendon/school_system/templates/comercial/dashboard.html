@@ -24,6 +24,12 @@
             <div class="value">R$ {{ "%.2f"|format(pendente) }}</div>
             <p>A receber</p>
         </div>
+
+        <div class="stat-card" style="border-left: 4px solid #17a2b8;">
+            <h3>Vagas Disponiveis</h3>
+            <div class="value">{{ vagas_disponiveis }}</div>
+            <p>{{ vagas_ocupadas }} ocupadas de {{ total_vagas }}</p>
+        </div>
     </div>
     
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
@@ -50,6 +56,46 @@
                 <p style="color: white; opacity: 0.9; margin: 5px 0 0 0;">Controlar parcelas e pagamentos</p>
             </div>
         </a>
+
+        <a href="/comercial/vagas" style="text-decoration: none;">
+            <div class="menu-item" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); padding: 30px; border-radius: 8px; text-align: center; cursor: pointer;">
+                <div style="font-size: 30px; margin-bottom: 10px; color: white;">V</div>
+                <h3 style="color: white; margin: 0;">Vagas por Turma/Sala</h3>
+                <p style="color: white; opacity: 0.9; margin: 5px 0 0 0;">Capacidade, ocupadas e livres</p>
+            </div>
+        </a>
+    </div>
+
+    <div style="margin-top: 35px;">
+        <h2>Turmas com vagas</h2>
+        {% if turmas_vagas %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Curso</th>
+                        <th>Turma</th>
+                        <th>Sala</th>
+                        <th>Capacidade</th>
+                        <th>Ocupadas</th>
+                        <th>Livres</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for turma in turmas_vagas %}
+                        <tr>
+                            <td>{{ turma.curso_nome }}</td>
+                            <td>{{ turma.turma_nome }}</td>
+                            <td>{{ turma.sala_nome }}</td>
+                            <td>{{ turma.capacidade }}</td>
+                            <td>{{ turma.ocupadas }}</td>
+                            <td><span class="badge badge-success">{{ turma.vagas_disponiveis }}</span></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Nenhuma turma ativa encontrada.</p>
+        {% endif %}
     </div>
 </div>
 
