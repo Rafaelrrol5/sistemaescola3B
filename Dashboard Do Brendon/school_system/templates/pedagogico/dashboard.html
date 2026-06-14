@@ -1,46 +1,48 @@
 {% extends "base.html" %}
 
-{% block title %}Pedagógico - Sistema de Gestão Escolar{% endblock %}
+{% block title %}Pedag&oacute;gico - Sistema de Gest&atilde;o Escolar{% endblock %}
 
 {% block content %}
-<div class="card">
-    <h1>Módulo Pedagógico</h1>
-    
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0;">
-        <a href="/pedagogico/turmas" style="text-decoration: none;">
-            <div class="menu-item">
-                <div style="font-size: 30px; margin-bottom: 10px;">📚</div>
-                <h3>Turmas</h3>
-                <p>Gerenciar todas as turmas</p>
-            </div>
+<section class="page-hero">
+    <div>
+        <div class="hero-chip">Pedag&oacute;gico</div>
+        <h1>Rotina acad&ecirc;mica</h1>
+        <p>Acompanhe turmas, frequ&ecirc;ncia, notas, alunos e ocupa&ccedil;&atilde;o das salas.</p>
+    </div>
+    <a href="/pedagogico/salas" class="btn">Ver salas</a>
+</section>
+
+<section class="card">
+    <h2>Acessos do pedag&oacute;gico</h2>
+    <div class="module-grid">
+        <a href="/pedagogico/turmas" class="module-card">
+            <span class="module-icon">TR</span>
+            <h3>Turmas</h3>
+            <p>Veja todas as turmas e acompanhe a evolu&ccedil;&atilde;o.</p>
         </a>
-        
-        <a href="/relatorios" style="text-decoration: none;">
-            <div class="menu-item">
-                <div style="font-size: 30px; margin-bottom: 10px;">📅</div>
-                <h3>Relatorios</h3>
-                <p>Frequencia, desempenho e turmas</p>
-            </div>
+
+        <a href="/relatorios" class="module-card">
+            <span class="module-icon">RP</span>
+            <h3>Relat&oacute;rios</h3>
+            <p>Frequ&ecirc;ncia, desempenho, hist&oacute;rico e turmas.</p>
         </a>
-        
-        <a href="/pedagogico/salas" style="text-decoration: none;">
-            <div class="menu-item">
-                <div style="font-size: 30px; margin-bottom: 10px;">🏫</div>
-                <h3>Salas</h3>
-                <p>Gerenciar salas de aula</p>
-            </div>
+
+        <a href="/pedagogico/salas" class="module-card">
+            <span class="module-icon">SL</span>
+            <h3>Salas</h3>
+            <p>Capacidade, ocupadas e vagas livres.</p>
         </a>
-        
-        <a href="/alunos" style="text-decoration: none;">
-            <div class="menu-item">
-                <div style="font-size: 30px; margin-bottom: 10px;">👨‍🏫</div>
-                <h3>Alunos</h3>
-                <p>Consultar alunos e historico</p>
-            </div>
+
+        <a href="/alunos" class="module-card">
+            <span class="module-icon">AL</span>
+            <h3>Alunos</h3>
+            <p>Consulte cadastros, anexos e hist&oacute;rico escolar.</p>
         </a>
     </div>
-    
-    <h2>Turmas Cadastradas</h2>
+</section>
+
+<section class="card">
+    <h2>Turmas cadastradas</h2>
     {% if turmas %}
         <table>
             <thead>
@@ -49,8 +51,8 @@
                     <th>Curso</th>
                     <th>Professor</th>
                     <th>Alunos</th>
-                    <th>Início</th>
-                    <th>Ações</th>
+                    <th>In&iacute;cio</th>
+                    <th>A&ccedil;&otilde;es</th>
                 </tr>
             </thead>
             <tbody>
@@ -62,44 +64,16 @@
                         <td><span class="badge badge-primary">{{ turma.total_alunos }}</span></td>
                         <td>{{ turma.data_inicio }}</td>
                         <td>
-                            <a href="/turma/{{ turma.id }}/frequencia" class="btn-small" style="display: inline-block;">Frequência</a>
-                            <a href="/turma/{{ turma.id }}/notas" class="btn-small" style="display: inline-block;">Notas</a>
-                            <a href="/pedagogico/turma/{{ turma.id }}/alunos" class="btn-small" style="display: inline-block;">Alunos</a>
+                            <a href="/turma/{{ turma.id }}/frequencia" class="btn-small">Frequ&ecirc;ncia</a>
+                            <a href="/turma/{{ turma.id }}/notas" class="btn-small">Notas</a>
+                            <a href="/pedagogico/turma/{{ turma.id }}/alunos" class="btn-small">Alunos</a>
                         </td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
     {% else %}
-        <p>Nenhuma turma cadastrada.</p>
+        <p class="muted">Nenhuma turma cadastrada.</p>
     {% endif %}
-</div>
-
-<style>
-.menu-item {
-    background: white;
-    padding: 30px 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s;
-}
-
-.menu-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-}
-
-.menu-item h3 {
-    margin: 10px 0;
-    color: #333;
-}
-
-.menu-item p {
-    margin: 5px 0 0 0;
-    color: #999;
-    font-size: 14px;
-}
-</style>
+</section>
 {% endblock %}
