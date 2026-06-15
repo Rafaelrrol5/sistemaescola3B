@@ -7,23 +7,31 @@ O sistema possui tela de login, painel administrativo, area pedagogica, area com
 ## Como ligar o sistema no Windows
 
 1. Baixe ou extraia o projeto.
-2. Abra a pasta:
+2. Clique duas vezes no arquivo que fica na pasta principal do projeto:
+
+```text
+LIGAR_SISTEMA_ESCOLAR.bat
+```
+
+3. Deixe a janela preta do servidor aberta.
+4. Abra o navegador e acesse:
+
+```text
+http://localhost:5000
+```
+
+## Outra forma de ligar
+
+Se preferir, tambem pode abrir a pasta:
 
 ```text
 Alunos3B\school_system
 ```
 
-3. Clique duas vezes no arquivo:
+E clicar duas vezes no arquivo:
 
 ```text
 INICIAR_SERVIDOR.bat
-```
-
-4. Deixe a janela preta do servidor aberta.
-5. Abra o navegador e acesse:
-
-```text
-http://localhost:5000
 ```
 
 ## Como abrir em outro computador da mesma rede
