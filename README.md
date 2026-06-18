@@ -1,5 +1,7 @@
 # Sistema Escolar 3B
 
+alunos: Rafael,Luciano,Henrique,Vinicius Ramos e Matheus Domingos 
+
 Projeto desenvolvido pelos alunos do 3B da Escola Orestes Rosolia.
 
 O sistema possui tela de login, painel administrativo, area pedagogica, area comercial, cadastro de alunos, turmas, relatorios, financeiro e controle de vagas por sala/turma.
